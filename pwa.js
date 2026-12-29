@@ -10,7 +10,7 @@ window.PWA = (() => {
   sw?.addEventListener('controllerchange', () => { if (had) { fresh = true; show(); } had = true; });
   sw?.register('sw.js', { updateViaCache: 'none' }).then(r => { let t = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - t > 6e5) { t = Date.now(); r.update().catch(() => { }); } }); }).catch(() => { }); navigator.storage?.persist?.().catch(() => { });
   return {
-    ver: '2026.12.29-4c3b',
+    ver: '2026.12.29-f2b2',
     install: async () => { if (!ev) return; ev.prompt(); await ev.userChoice; ev = null; tell(); },
     card: () => on() ? '' : `<section class="card"><h3>ติดตั้งเป็นแอพ</h3>${ev ? '<button class="go" data-a="install">ติดตั้งบนเครื่องนี้</button>' : ios ? '<p>เปิดหน้านี้ใน Safari กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p>' : '<p>เปิดเมนูของ Chrome แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"</p>'}<p class="mute">ติดตั้งก่อนเริ่มบันทึก เพราะบน iPhone ข้อมูลในแอพกับใน Safari แยกกัน</p></section>`
   };
